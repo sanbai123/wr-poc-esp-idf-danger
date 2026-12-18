@@ -1,0 +1,11 @@
+name: probe-action
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: espressif/shared-github-dangerjs@v1
+        continue-on-error: true
+        with:
+          instructions-gitlab-mirror: 'true'
